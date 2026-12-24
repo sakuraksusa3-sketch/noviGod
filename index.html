@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8fbff">
+<title>Новогоднее поздравление ✨</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='5' width='90' height='90' rx='24' fill='%23ff83a9'/%3E%3Cpath d='M20 43h60v39H20z' fill='%23fff0f5'/%3E%3Cpath d='M15 34h70v15H15z' fill='%23ffe18b'/%3E%3Cpath d='M43 34h14v48H43z' fill='%23ffc85e'/%3E%3Cpath d='M50 34C27 34 24 9 39 13c8 2 11 13 11 21Zm0 0c23 0 26-25 11-21-8 2-11 13-11 21Z' fill='none' stroke='%23ffe18b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#26334b; --muted:#71809a; --pink:#ff7198; --blue:#8bbcff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; }
+  body {
+    min-height:100vh; overflow-x:hidden; display:grid; place-items:center;
+    padding:28px 16px; color:var(--ink);
+    font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(ellipse at 12% 12%, rgba(194,226,255,.62), transparent 34%),
+      radial-gradient(ellipse at 88% 18%, rgba(255,203,224,.58), transparent 33%),
+      radial-gradient(ellipse at 50% 85%, rgba(210,232,255,.72), transparent 42%),
+      radial-gradient(ellipse at 50% 5%, rgba(255,255,255,1), transparent 56%),
+      linear-gradient(145deg,#f7fcff 0%,#eaf4ff 38%,#f8f1ff 72%,#fff2f7 100%);
+  }
+  .snow {
+    position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.7),transparent 48%),
+      linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.22));
+  }
+  .snow:before,.snow:after {
+    content:""; position:absolute; left:-10%; width:120%; height:100%;
+    background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.95) 50%,transparent 60%),
+      radial-gradient(3px 3px at 120px 90px,rgba(255,255,255,.9) 50%,transparent 60%),
+      radial-gradient(1.5px 1.5px at 70px 150px,rgba(151,190,230,.55) 50%,transparent 60%);
+    background-size:190px 210px;
+    animation: snow-drift 18s linear infinite;
+  }
+  .snow:after { opacity:.55; transform:scale(1.35); animation-duration:28s; animation-direction:reverse; }
+  @keyframes snow-drift { to { transform:translate3d(35px,210px,0); } }
+  .flake { position:absolute; top:-24px; color:#9fc4eb; opacity:.82; user-select:none;
+    animation: snowfall linear infinite; filter:drop-shadow(0 2px 5px rgba(255,255,255,.95)); }
+  @keyframes snowfall { to { transform:translate3d(var(--drift),110vh,0) rotate(360deg); } }
+  .scene { position:relative; z-index:1; width:min(100%,760px); text-align:center; }
+  .eyebrow { color:#8a9bb5; letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; font-weight:800; }
+  h1 { margin:12px 0 26px; font-size:clamp(2rem,6vw,3.35rem); letter-spacing:-.055em; }
+  .main-heading {
+    color:#ff78a5;
+    font-weight:1000;
+    line-height:1.18;
+    text-shadow:
+      0 2px 0 #ffd1df,
+      0 4px 0 #f7a0bd,
+      0 6px 0 #e8759c,
+      0 9px 0 #d95f88,
+      0 13px 18px rgba(194,75,119,.28),
+      0 0 32px rgba(255,155,190,.32);
+    -webkit-text-stroke:.5px rgba(255,255,255,.55);
+  }
+  .main-heading span {
+    display:inline-block;
+    margin-top:9px;
+    font-size:clamp(1.05rem,3.4vw,1.55rem);
+    letter-spacing:.015em;
+    color:#f58caf;
+    text-shadow:0 1px 0 #ffe1eb,0 3px 0 #df83a4,0 6px 12px rgba(194,75,119,.22);
+  }
+  .intro { color:var(--muted); margin:0 auto 30px; max-width:430px; line-height:1.6; }
+  .gift-button { border:0; background:none; cursor:pointer; padding:12px; -webkit-tap-highlight-color:transparent; }
+  .gift-wrap { width:190px; height:190px; margin:auto; position:relative; display:grid; place-items:center;
+    filter:drop-shadow(0 20px 20px rgba(69,104,151,.17)); transition:transform .3s ease; }
+  .gift-button:hover .gift-wrap { transform:translateY(-8px) rotate(-2deg); }
+  .gift-button:active .gift-wrap { transform:scale(.96); }
+  .gift { position:relative; width:142px; height:112px; margin-top:35px; border-radius:12px 12px 18px 18px;
+    background:linear-gradient(135deg,#ff91ae,#f45e8d); box-shadow:inset -10px -8px 0 rgba(176,42,93,.12), inset 7px 5px 0 rgba(255,255,255,.22); }
+  .gift:before { content:""; position:absolute; left:-7px; right:-7px; top:-18px; height:28px; border-radius:9px;
+    background:linear-gradient(135deg,#ffb0c4,#ff79a0); box-shadow:0 5px 0 rgba(193,59,104,.15); }
+  .ribbon-v { position:absolute; z-index:2; top:-18px; bottom:0; left:58px; width:26px;
+    background:linear-gradient(90deg,#fff0b0,#ffe07b 48%,#f5c64e); }
+  .ribbon-h { position:absolute; z-index:3; top:38px; left:-7px; right:-7px; height:19px;
+    background:linear-gradient(180deg,#fff0b0,#f5cc5e); }
+  .bow { position:absolute; z-index:4; width:42px; height:30px; top:-43px; left:50%; transform:translateX(-50%); }
+  .bow:before,.bow:after { content:""; position:absolute; width:27px; height:23px; top:3px; border:8px solid #f6ce68; }
+  .bow:before { right:16px; border-radius:80% 20% 70% 30%; transform:rotate(22deg); }
+  .bow:after { left:16px; border-radius:20% 80% 30% 70%; transform:rotate(-22deg); }
+  .bow i { position:absolute; z-index:2; width:15px; height:15px; left:14px; top:10px; border-radius:50%; background:#ffe79b; }
+  .gift-hint { color:#8292aa; font-size:.9rem; margin:8px 0 0; }
+  .card-area { display:none; margin:24px auto 0; perspective:1100px; }
+  .card-area.show { display:block; animation:rise .8s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rise { from{opacity:0;transform:translateY(28px) scale(.94)} to{opacity:1;transform:none} }
+  .card { position:relative; overflow:hidden; max-width:610px; margin:auto; padding:clamp(25px,5vw,44px);
+    border:1px solid rgba(255,255,255,.9); border-radius:28px;
+    background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,250,255,.9));
+    box-shadow:0 24px 70px rgba(87,119,165,.17), inset 0 1px 0 white; }
+  .card:before { content:""; position:absolute; width:230px;height:230px;right:-95px;top:-125px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,191,211,.5),transparent 70%); }
+  .card:after { content:"✦"; position:absolute; left:25px; bottom:16px; color:#f2c86a; font-size:25px; opacity:.7; }
+  .card-icon { font-size:2rem; margin-bottom:7px; }
+  .greeting { position:relative; z-index:1; display:inline-block; border:0; background:none; cursor:pointer;
+    color:#e75f8a; font:inherit; font-size:clamp(1.8rem,6vw,3.15rem); font-weight:900; letter-spacing:-.055em;
+    line-height:1.12; text-shadow:0 3px 0 #fff,0 8px 22px rgba(231,95,138,.15); }
+  .greeting:focus-visible,.gift-button:focus-visible { outline:3px solid #8bbcff; outline-offset:6px; border-radius:18px; }
+  .wish { position:relative; z-index:1; max-width:440px; margin:16px auto 0; color:#71809a; line-height:1.75; }
+  .timer-wrap { display:none; margin:25px auto 0; }
+  .timer-wrap.show { display:block; animation:rise .7s ease both; }
+  .timer-title { margin:0 0 14px; color:#8795ab; font-size:.78rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+  .timer { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,2vw,15px); max-width:510px; margin:auto; }
+  .time-unit { min-width:0; padding:15px 8px 12px; border-radius:17px; position:relative;
+    background:linear-gradient(145deg,#fff 0%,#edf4ff 100%); border:1px solid #fff;
+    box-shadow:8px 9px 18px rgba(94,125,169,.13),-5px -5px 15px rgba(255,255,255,.95),inset 0 1px 0 white; }
+  .time-unit:after { content:""; position:absolute; inset:5px; border-radius:12px; border:1px solid rgba(151,181,222,.16); pointer-events:none; }
+  .number { display:block; font-size:clamp(1.65rem,6vw,2.65rem); line-height:1.1; font-weight:900; letter-spacing:-.06em;
+    color:#526d98; text-shadow:0 2px 0 #fff,0 5px 12px rgba(75,107,153,.16); font-variant-numeric:tabular-nums; }
+  .unit-label { display:block; margin-top:7px; color:#91a0b7; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+  .footnote { margin:16px 0 0; color:#9aa7ba; font-size:.78rem; }
+  .sparkle { position:fixed; pointer-events:none; z-index:4; font-size:18px; animation:pop 900ms ease-out forwards; }
+  @keyframes pop { 0%{opacity:0;transform:translate(0,0) scale(.4)} 20%{opacity:1} 100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5) rotate(80deg)} }
+  @media (max-width:480px) {
+    body { padding:22px 13px; }
+    .intro { margin-bottom:20px; }
+    .gift-wrap { transform:scale(.88); margin:-7px auto; }
+    .card { border-radius:23px; }
+    .time-unit { padding:13px 4px 10px; border-radius:14px; }
+    .unit-label { font-size:.58rem; letter-spacing:.04em; }
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition:none!important; } }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="scene">
+  <h1 class="main-heading">Для тебя есть подарок ✨<br><span>нажми лапкой 🐾</span></h1>
+
+  <button class="gift-button" id="giftButton" aria-label="Открыть новогодний подарок">
+    <div class="gift-wrap" aria-hidden="true">
+      <div class="gift">
+        <div class="ribbon-v"></div><div class="ribbon-h"></div>
+        <div class="bow"><i></i></div>
+      </div>
+    </div>
+  </button>
+  <p class="gift-hint" id="hint">Нажми на подарок, чтобы открыть 🎁</p>
+
+  <section class="card-area" id="cardArea" aria-live="polite">
+    <div class="card">
+      <div class="card-icon">❄️ 🎄 ❄️</div>
+      <button class="greeting" id="greeting">С наступающим<br>Новым годом!</button>
+      <p class="wish">Пусть впереди будет больше радостных моментов, тёплых встреч, приятных сюрпризов и исполнения самых заветных желаний. Пусть новый год принесёт много света и счастья! 💗</p>
+      <div class="timer-wrap" id="timerWrap">
+        <p class="timer-title">До Нового года осталось</p>
+        <div class="timer" role="timer" aria-label="Обратный отсчёт до Нового года">
+          <div class="time-unit"><span class="number" id="days">00</span><span class="unit-label">дней</span></div>
+          <div class="time-unit"><span class="number" id="hours">00</span><span class="unit-label">часов</span></div>
+          <div class="time-unit"><span class="number" id="minutes">00</span><span class="unit-label">минут</span></div>
+          <div class="time-unit"><span class="number" id="seconds">00</span><span class="unit-label">секунд</span></div>
+        </div>
+        <p class="footnote" id="timerFoot">Считаем секунды до волшебной полуночи ✨</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  // Снежинки создаются один раз и не перехватывают нажатия.
+  const snow = document.getElementById('snow');
+  const count = window.innerWidth < 600 ? 75 : 145;
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'flake';
+    flake.textContent = Math.random() > .78 ? '✧' : '❄';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = (6 + Math.random() * 19) + 'px';
+    flake.style.opacity = (.35 + Math.random() * .6).toFixed(2);
+    flake.style.animationDuration = (6 + Math.random() * 17) + 's';
+    flake.style.animationDelay = (-Math.random() * 20) + 's';
+    flake.style.setProperty('--drift', (Math.random() * 130 - 65) + 'px');
+    snow.appendChild(flake);
+  }
+
+  const giftButton = document.getElementById('giftButton');
+  const cardArea = document.getElementById('cardArea');
+  const hint = document.getElementById('hint');
+  const timerWrap = document.getElementById('timerWrap');
+  const greeting = document.getElementById('greeting');
+  let opened = false;
+
+  giftButton.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    cardArea.classList.add('show');
+    timerWrap.classList.add('show');
+    hint.textContent = 'Подарок открыт! С праздником 💗';
+    giftButton.style.display = 'none';
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    setTimeout(() => cardArea.scrollIntoView({behavior:'smooth', block:'center'}), 120);
+    burst(window.innerWidth / 2, window.innerHeight / 2, 18);
+  });
+
+  greeting.addEventListener('click', () => {
+    burst(window.innerWidth / 2, window.innerHeight / 2, 24);
+  });
+
+  function updateCountdown() {
+    // Новый год по местному времени устройства: 1 января 2027, 00:00.
+    const target = new Date(2027, 0, 1, 0, 0, 0);
+    const diff = Math.max(0, target.getTime() - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = String(days).padStart(2,'0');
+    document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+    if (diff === 0) {
+      greeting.innerHTML = 'С Новым<br>годом!';
+      document.getElementById('timerFoot').textContent = 'Ура! Новый год наступил! 🎉';
+    }
+  }
+
+  function burst(x, y, amount) {
+    const symbols = ['✦','✧','❄','✨','♡'];
+    for (let i=0; i<amount; i++) {
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.color = ['#f4bf62','#f17da0','#9bc5f3'][i%3];
+      s.style.setProperty('--x', (Math.random()*260-130)+'px');
+      s.style.setProperty('--y', (Math.random()*-210-20)+'px');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 950);
+    }
+  }
+</script>
+</body>
+</html>
